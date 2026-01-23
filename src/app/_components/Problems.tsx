@@ -35,7 +35,7 @@ export default function Problems() {
           {problems.map((problem, index) => (
             <div
               key={index}
-              className="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow"
+              className="bg-gray-50 rounded-lg p-8 hover:shadow-lg transition-shadow"
             >
               <div className="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center mb-6">
                 <problem.icon className="w-7 h-7 text-red-600" />

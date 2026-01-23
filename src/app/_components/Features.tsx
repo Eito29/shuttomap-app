@@ -35,7 +35,7 @@ export default function Features() {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow"
+              className="bg-white rounded-lg p-8 shadow-md hover:shadow-xl transition-shadow"
             >
               <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
                 <feature.icon className="w-7 h-7 text-blue-600" />

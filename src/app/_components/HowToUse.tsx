@@ -35,7 +35,7 @@ export default function HowToUse() {
           <div className="grid md:grid-cols-3 gap-8 md:gap-6">
             {steps.map((step, index) => (
               <div key={index} className="relative">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 h-full">
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-8 h-full">
                   <div className="flex items-start gap-4 mb-6">
                     <div className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold">
                       {step.number}

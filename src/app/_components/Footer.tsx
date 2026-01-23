@@ -2,20 +2,17 @@ import { MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-2 gap-8 mb-8">
+    <footer className="bg-primary text-white">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-2 lg:py-12 text-center lg:text-left">
+        <div className="grid md:grid-cols-2 gap-8 mb-3">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <MapPin className="w-8 h-8 text-blue-500" />
-              <span className="text-xl font-bold text-white">Shutto MAP</span>
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <MapPin className="w-5 h-5" />
+              <span className="text-xl font-bold">Shutto MAP</span>
             </div>
-            <p className="text-gray-400 leading-relaxed">
-              Google マップからの場所保存を、もっとスマートに。
-            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-6 md:justify-end">
+          <div className="flex gap-6 justify-center items-center text-xs">
             <a
               href="#terms"
               className="hover:text-white transition-colors"
@@ -31,7 +28,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-gray-800 text-center text-sm text-gray-400">
+        <div className="pt-2 border-t border-white/70 text-center text-xs text-white/70">
           © 2026 Shutto MAP. All rights reserved.
         </div>
       </div>
