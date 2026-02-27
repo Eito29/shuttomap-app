@@ -2,10 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+
 import { useRouteGuard } from './_hooks/useRouteGuard'
-import { supabase } from '../_libs/supabase'
-import Header from '../_components/Header'
-import Footer from '../_components/Footer'
+import { supabase } from '../../lib/supabase'
+
+import Header from '@/components/layout/Header'
 
 export default function AdminLayout({
   children,
@@ -28,7 +29,7 @@ export default function AdminLayout({
     <>
       <Header />
       {/* サイドバー */}
-      <aside className="fixed bg-gray-100 w-[280px] left-0 bottom-0 top-[72px]">
+      <aside className="hidden md:block fixed bg-gray-100 w-[280px] left-0 bottom-0 top-[72px]">
         <Link
           href="/admin/spots"
           className={`p-4 block hover:bg-blue-100 ${isSelected('/admin/spots') && 'bg-blue-100'
@@ -48,8 +49,7 @@ export default function AdminLayout({
       </aside>
 
       {/* メインエリア */}
-      <div className="ml-[280px] p-4">{children}</div>
-      <Footer />
+      {children}
     </>
   )
 }

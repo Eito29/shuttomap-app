@@ -1,19 +1,9 @@
-import localFont from "next/font/local";
-import type { Metadata } from "next";
-import "@/app/globals.css";
-import Header from "./_components/Header";
-import Footer from "./_components/Footer";
+import "@/styles/globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
+import type { Metadata } from "next";
+
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
 
 export const metadata: Metadata = {
   title: "Shuttoマップ - Googleマップと連携してよく使う場所を管理できるサービス",
@@ -27,6 +17,14 @@ export const metadata: Metadata = {
   },
 };
 
+
+/**
+ * The root layout component of the application.
+ * It renders the HTML skeleton with the Header, main content and Footer.
+ * The main content is passed as a `children` prop.
+ * @param {React.ReactNode} children The main content of the page.
+ * @returns {JSX.Element} The root layout element.
+ */
 export default function RootLayout({
   children,
 }: {
@@ -34,9 +32,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body>
+      <body className="flex flex-col min-h-screen bg-shutto-accent">
         <Header />
+
+        <main className="flex-1 w-full flex flex-col items-center">
           {children}
+        </main>
+        
         <Footer />
       </body>
     </html>

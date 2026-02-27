@@ -1,8 +1,8 @@
 'use client'
 
-import { supabase } from '@/app/_libs/supabase' // 前の工程で作成したファイル
 import { useState } from 'react'
-import { Mail, Lock, UserPlus, Eye } from 'lucide-react'
+import { Mail, Lock, UserPlus } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 
 export default function Page() {
   const [email, setEmail] = useState('')
@@ -32,65 +32,63 @@ export default function Page() {
   }
 
   return (
-    <div className="flex justify-center items-center bg-neutral-100 mt-14 xs:p-0 sm:p-4">
-      <div className="flex flex-col items-center bg-white w-full sm:max-w-[500px] xs:px-5 h-auto min-h-[629.6px] px-5 pt-[30px] pb-[50px] gap-5 shadow-sm">
+    <main className="w-full flex flex-col items-center bg-shutto-accent mt-14">
+      {/* メインコンテナ */}
+      <div className="w-full max-w-[640px] px-6 py-6 md:py-10 flex flex-col items-center gap-6 md:gap-8">
         
-        {/* タイトルアイコン部分: 新規登録は黄色背景に */}
-        <div className="flex flex-col items-center justify-center w-12 h-12 bg-decoration-yellow-light rounded-full flex-none">
-          <UserPlus className="w-[30px] h-[30px] text-action-login" />
+        {/* ヘッダー部分 */}
+        <div className="flex flex-col items-center gap-2">
+          <div className="flex items-center justify-center w-14 h-14 bg-[#EFF6FF] rounded-[20px]">
+            <UserPlus className="w-8 h-8 text-[#2563EB]" />
+          </div>
+          <div className="text-center flex flex-col gap-1">
+            <h1 className="text-[22px] md:text-[24px] font-medium text-shutto-dark font-['Manrope']">
+              アカウント作成
+            </h1>
+            <p className="text-[12px] text-shutto-gray">
+              はじめての方はこちらから
+            </p>
+          </div>
         </div>
 
-        {/* <button
-          type="button"
-          className="flex flex-row justify-center items-center gap-3 w-full h-12 px-5 bg-white border-[0.8px] border-neutral-400/30 rounded-lg hover:bg-neutral-100 transition-colors flex-none self-stretch mt-2"
-        >
-          <img
-            src="https://www.vectorlogo.zone/logos/google/google-icon.svg"
-            alt="Google Logo"
-            className="w-5 h-5 flex-none"
-          />
-          <span className="text-base font-bold text-neutral-900 text-center">Googleで今すぐ始める</span>
-        </button> */}
-        <button
-  type="button"
-  className="flex flex-row justify-center items-center gap-3 w-full h-12 px-5 bg-white border-[0.8px] border-neutral-400/30 rounded-lg hover:bg-neutral-50 transition-all shadow-sm active:scale-[0.98]"
->
-  <img 
-    src="https://www.vectorlogo.zone/logos/google/google-icon.svg" 
-    alt="Google Logo" 
-    className="w-5 h-5 flex-none"
-  />
-  <span className="text-base font-bold text-neutral-900">
-    Googleで今すぐ始める
-  </span>
-</button>
+        {/* 登録カード */}
+        <div className="w-full bg-white px-6 py-8 md:p-10 shadow-[0px_4px_10px_rgba(0,0,0,0.05)] rounded-[32px] flex flex-col gap-6">
+          
+          {/* Googleログインボタン */}
+          <button
+            type="button"
+            className="flex flex-row justify-center items-center gap-3 w-full h-[54px] bg-white border border-[#E5E7EB] rounded-[16px] hover:bg-gray-50 transition-all active:scale-[0.98] shadow-sm"
+          >
+            <img
+              src="https://www.vectorlogo.zone/logos/google/google-icon.svg"
+              alt="Google Logo"
+              className="w-5 h-5"
+            />
+            <span className="text-[15px] font-bold text-shutto-dark">
+              Googleで登録
+            </span>
+          </button>
 
-        {/* セパレーター */}
-        <div className="flex flex-row items-center w-full h-[68px] py-6 flex-none self-stretch">
-          <div className="flex-grow border-t-[0.8px] border-neutral-500" />
-          <span className="px-2 text-sm text-neutral-500 whitespace-nowrap">
-            またはメールアドレスで登録
-          </span>
-          <div className="flex-grow border-t-[0.8px] border-neutral-500" />
-        </div>
+          {/* セパレーター */}
+          <div className="flex items-center gap-3">
+            <div className="flex-grow border-t border-[#F1F5F9]" />
+            <span className="text-[11px] text-[#94A3B8] font-bold uppercase tracking-wider">
+              または
+            </span>
+            <div className="flex-grow border-t border-[#F1F5F9]" />
+          </div>
 
-        {/* フォーム部分 */}
-        <form onSubmit={handleSubmit} className="flex flex-col items-center w-full gap-12 flex-none self-stretch">
-          <div className="flex flex-col items-start w-full gap-5 flex-none self-stretch">
-            
-            {/* メールアドレス入力 */}
-            <div className="flex flex-col items-start w-full gap-2 flex-none self-stretch">
-              <label htmlFor="email" className="text-sm font-semibold text-neutral-900">
-                メールアドレス
-              </label>
-              <div className="relative w-full">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+          {/* フォーム部分 */}
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            {/* メールアドレス */}
+            <div className="flex flex-col gap-2">
+              <label className="text-[13px] font-bold text-shutto-dark ml-1">メールアドレス</label>
+              <div className="relative">
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#94A3B8]" />
                 <input
                   type="email"
-                  id="email"
-                  className="w-full h-[49.6px] pl-10 pr-4 bg-neutral-100/50 border-[0.8px] border-neutral-400/30 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none text-sm font-light text-neutral-900 placeholder:text-neutral-400"
+                  className="w-full h-[50px] pl-11 pr-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-[16px] text-[#202124] focus:ring-2 focus:ring-blue-400 outline-none transition-all placeholder:text-[#94A3B8]"
                   placeholder="name@example.com"
-                  required
                   onChange={(e) => setEmail(e.target.value)}
                   value={email}
                   disabled={isSubmitting}
@@ -98,50 +96,48 @@ export default function Page() {
               </div>
             </div>
 
-            {/* パスワード入力 */}
-            <div className="flex flex-col items-start w-full gap-2 flex-none self-stretch">
-              <label htmlFor="password" className="text-sm font-semibold text-neutral-900">
-                パスワード
-              </label>
-              <div className="relative w-full">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+            {/* パスワード */}
+            <div className="flex flex-col gap-2">
+              <div className="flex justify-between items-center px-1">
+                <label className="text-[13px] font-bold text-shutto-dark">パスワード</label>
+                <a href="#" className="text-[11px] text-[#2563EB] hover:underline font-medium">
+                  お忘れですか？
+                </a>
+              </div>
+              <div className="relative">
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#94A3B8]" />
                 <input
                   type="password"
-                  id="password"
-                  className="w-full h-[42px] pl-10 pr-12 bg-neutral-100/50 border-[0.8px] border-neutral-400/30 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none text-sm font-light text-neutral-900 placeholder:text-neutral-400"
-                  placeholder="8文字以上のパスワード"
-                  required
+                  className="w-full h-[50px] pl-11 pr-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-[16px] text-[#202124] focus:ring-2 focus:ring-blue-400 outline-none transition-all placeholder:text-gray-300"
+                  placeholder="8文字以上"
                   onChange={(e) => setPassword(e.target.value)}
                   value={password}
                   disabled={isSubmitting}
                 />
-                <Eye className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400 cursor-pointer" />
               </div>
             </div>
-          </div>
 
-          {/* 登録ボタン: 新規登録なので action-new (オレンジ) を使用 */}
-          <div className="flex justify-center flex-none">
+            {/* 新規登録ボタン */}
             <button
               type="submit"
-              className="w-[156px] h-[42px] bg-action-sign text-white text-[15px] font-bold rounded-full hover:opacity-90 transition-all shadow-md flex items-center justify-center text-center disabled:opacity-50"
               disabled={isSubmitting}
+              className="w-full h-[54px] bg-[#004A70] text-white text-[16px] font-bold rounded-full shadow-md hover:bg-[#003654] transition-all active:scale-95 disabled:bg-gray-400 mt-2"
             >
-              {isSubmitting ? '処理中...' : '新規登録'}
+              {isSubmitting ? '処理中...' : 'アカウントを作成する'}
             </button>
-          </div>
-        </form>
+          </form>
+        </div>
 
         {/* ログイン案内 */}
-        <div className="flex flex-col items-center w-full h-5 flex-none mt-2">
-          <p className="flex flex-row justify-center items-center text-sm font-normal text-neutral-500 gap-1">
-            <span>アカウントをお持ちですか？</span>
-            <a href="/login" className="font-bold text-action-login hover:underline">
-              ログイン
+        <div className="text-center">
+          <p className="text-sm text-shutto-gray">
+            すでにアカウントをお持ちですか？<br />
+            <a href="/login" className="font-bold text-[#004A70] hover:underline">
+              ログインする
             </a>
           </p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

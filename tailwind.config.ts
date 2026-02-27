@@ -2,45 +2,39 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    // "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    // "./src/app/_components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
+      backgroundImage: {
+        'green-gradation': 'radial-gradient(at 100% 124%, #2a8794, #014f5a)',
+      },
       colors: {
-        // メインのブランドカラー
-        primary: {
-          DEFAULT: '#014F5A',
+        // Shuttoのブランド・テキストカラー
+        shutto: {
+          base: "#014F5A",    // アイコンやブランド色
+          dark: "#4A5568",    // メインの文字色
+          gray: "#70757A",    // 補足の文字色（pタグなど）
+          light: "#F8FAFC",   // FAQなどの薄い背景
+          accent: "#F4F4F4",  // セクション背景のグレー
         },
-        action: {
-          login: '#F5BC00',
-          sign: '#E8701A',
-          link: '#1A73E8',
-        },
-        neutral: {
-          900: '#4A5568',
-          500: '#70757A',
-          400: '#94A3B8',
-          100: '#F4F4F4',
-        },
-        // アイコン
-        decoration: {
-          purple: {
-            DEFAULT: '#9333EA', // icon-Purple
-            light: '#FAF5FF',   // icon-Purple-light
-          },
-          yellow: {
-            DEFAULT: '#CA8A04', // icon-yellow
-            light: '#FEFCE8',   // icon-yellow-light
+        // アイコン背景など
+        status: {
+          red: {
+            bg: "#FEE2E2",
+            text: "#EF4444",
           },
           blue: {
-            DEFAULT: '#3B82F6', // icon-blue
-            light: '#EFF6FF',   // icon-blue-light
+            bg: "#EFF6FF",
+            text: "#3B82F6",
           },
-          red: {
-            DEFAULT: '#EF4444', // icon-red
-            light: '#FEE2E2',   // icon-red-light
+          orange: {
+            bg: "#FEECE2",
+            text: "#FF4C00",
+          },
+          purple: {
+            bg: "#FAF5FF",
+            text: "#9333EA",
           },
         },
       },

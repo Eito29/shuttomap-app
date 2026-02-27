@@ -1,20 +1,18 @@
-import Hero from "@/app/_components/Hero";
-import Problems from "@/app/_components/Problems";
-import Features from "@/app/_components/Features";
-import HowToUse from "@/app/_components/HowToUse";
-import FAQ from "@/app/_components/FAQ";
+import Hero from "@/components/section/Hero";
+import Problems from "@/components/section/Problems";
+import Features from "@/components/section/Features";
+import HowToUse from "@/components/section/HowToUse";
+import FAQ from "@/components/section/FAQ";
 
 export default function Home() {
   return (
     <>
-      <div className="min-h-screen mt-14 bg-white">
-        <main>
-          <Hero />
-          <Problems />
-          <Features />
-          <HowToUse />
-          <FAQ />
-        </main>
+      <div className="w-full flex flex-col mt-14 bg-white">
+        <Hero />
+        <Problems />
+        <Features />
+        <HowToUse />
+        <FAQ />
       </div>
     </>
   );
